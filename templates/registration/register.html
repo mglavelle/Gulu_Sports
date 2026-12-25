@@ -1,0 +1,11 @@
+{% extends "registration/_auth.html" %}
+{% block title %}Join · {{ SITE_NAME }}{% endblock %}
+{% block auth %}
+<h1>Create your account</h1>
+<p class="lede">The commissioner will add you to events after you sign up.</p>
+<form method="post">{% csrf_token %}
+  {% include "_form.html" %}
+  <button class="btn btn-primary btn-block" type="submit">Create account</button>
+</form>
+<div class="auth-links"><span class="muted">Already have one?</span><a href="{% url 'login' %}">Sign in</a></div>
+{% endblock %}

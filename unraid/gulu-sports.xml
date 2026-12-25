@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>gulu-sports</Name>
+  <Repository>ghcr.io/mglavelle/gulu_sports:latest</Repository>
+  <Registry>https://github.com/mglavelle/Gulu_Sports/pkgs/container/gulu_sports</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/mglavelle/Gulu_Sports</Support>
+  <Project>https://github.com/mglavelle/Gulu_Sports</Project>
+  <Overview>Gulu Sports: NFL confidence league, bowl pick'em, score squares, March Madness ATS takeover pool. Put it behind your reverse proxy at sports.gulu.stream.</Overview>
+  <Category>Other:</Category>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <Config Name="Web port" Target="8000" Default="8765" Mode="tcp" Description="Point your reverse proxy here" Type="Port" Display="always" Required="true" Mask="false">8765</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/gulu-sports" Mode="rw" Description="SQLite database lives here. Back this up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gulu-sports</Config>
+  <Config Name="SECRET_KEY" Target="SECRET_KEY" Default="" Mode="" Description="Long random string. python -c &quot;import secrets;print(secrets.token_urlsafe(50))&quot;" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="SITE_URL" Target="SITE_URL" Default="https://sports.gulu.stream" Mode="" Description="Public URL (used in emails and CSRF checks)" Type="Variable" Display="always" Required="true" Mask="false">https://sports.gulu.stream</Config>
+  <Config Name="SITE_NAME" Target="SITE_NAME" Default="Gulu Sports" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">Gulu Sports</Config>
+  <Config Name="TIME_ZONE" Target="TIME_ZONE" Default="America/New_York" Mode="" Description="Default timezone (users can change theirs)" Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
+  <Config Name="REGISTRATION_OPEN" Target="REGISTRATION_OPEN" Default="true" Mode="" Description="true = anyone can sign up; false = invite only" Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="ADMIN_EMAIL" Target="ADMIN_EMAIL" Default="" Mode="" Description="First commissioner account (created on first start)" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="ADMIN_PASSWORD" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Only used to create the first admin" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="ADMIN_NAME" Target="ADMIN_NAME" Default="Commissioner" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">Commissioner</Config>
+  <Config Name="EMAIL_HOST_USER" Target="EMAIL_HOST_USER" Default="" Mode="" Description="Gmail address used to send emails" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="EMAIL_HOST_PASSWORD" Target="EMAIL_HOST_PASSWORD" Default="" Mode="" Description="Gmail App Password (16 chars)" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="DEFAULT_FROM_EMAIL" Target="DEFAULT_FROM_EMAIL" Default="" Mode="" Description="e.g. Gulu Sports &lt;you@gmail.com&gt;" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+</Container>

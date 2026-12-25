@@ -1,0 +1,12 @@
+{% autoescape off %}Hi {{ user.display_name }},
+
+{{ invited_by.display_name }} invited you to {{ SITE_NAME }} for pick'ems, squares and more.
+
+Set your password here to get started (the link is good for 3 days):
+
+{{ link }}
+
+After that, sign in anytime at {{ SITE_URL }} with this email address.
+
+— {{ SITE_NAME }}
+{% endautoescape %}

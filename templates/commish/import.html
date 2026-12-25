@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Add games · {{ event.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Add games</h1><p class="muted">{{ event.name }}</p></div><a class="btn" href="{% url 'commish_event' event.slug %}">Back to event</a></div>
+<div class="card" style="margin-bottom:1rem">
+  <form method="get" class="form-grid" style="align-items:end">
+    {% for f in form %}{% include "_field.html" with field=f %}{% endfor %}
+    <div class="field"><button class="btn btn-primary btn-block">Search ESPN</button></div>
+  </form>
+</div>
+{% if games %}
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="step" value="attach">
+  {% if single %}
+    <p class="muted">Choose the game for the squares board.</p>
+  {% else %}
+    <div class="row" style="margin-bottom:1rem">
+      <div class="field" style="margin:0"><label>Add to</label>
+        <select name="slate" style="width:auto"><option value="">New slate →</option>{% for s in slates %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select></div>
+      <div class="field" style="margin:0"><label>New slate name</label><input type="text" name="name" value="{{ name }}" style="width:200px"></div>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-sm" onclick="document.querySelectorAll('input[name=games]').forEach(c=>c.checked=true)">All</button>
+      <button type="button" class="btn btn-sm" onclick="document.querySelectorAll('input[name=games]').forEach(c=>c.checked=false)">None</button>
+    </div>
+  {% endif %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th></th><th>Kickoff</th><th>Game</th><th>Line</th></tr></thead>
+    {% for g in games %}<tr>
+      <td><input type="{% if single %}radio{% else %}checkbox{% endif %}" name="games" value="{{ g.pk }}" {% if not single and g.pk not in existing %}checked{% endif %} {% if single and forloop.last %}checked{% endif %}></td>
+      <td><small>{{ g.kickoff|date:"D M j g:i A" }}</small></td>
+      <td>{% if g.title %}<b>{{ g.title }}</b><br>{% endif %}{% if g.away_rank %}<small class="muted">#{{ g.away_rank }}</small> {% endif %}{{ g.away.name }} @ {% if g.home_rank %}<small class="muted">#{{ g.home_rank }}</small> {% endif %}{{ g.home.name }}{% if g.pk in existing %} <span class="badge">already added</span>{% endif %}</td>
+      <td class="mono">{{ g.odds_details }}</td>
+    </tr>{% endfor %}
+  </table></div>
+  <div class="savebar"><button class="btn btn-primary">{% if single %}Use this game{% else %}Add selected games{% endif %}</button><span class="note">{{ games|length }} games found</span></div>
+</form>
+{% elif form.is_bound %}
+<div class="card empty">No games found for that search.</div>
+{% endif %}
+{% endblock %}

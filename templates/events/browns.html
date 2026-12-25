@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Will The Cleveland Browns Win?{% endblock %}
+{% block head %}<meta property="og:title" content="Will The Cleveland Browns Win?"><meta property="og:description" content="{{ v.answer }}">{% endblock %}
+{% block bodyattrs %}{% if next.state == 'in' %} data-refresh="60"{% endif %}{% endblock %}
+{% block full %}
+<main class="browns">
+  <div>
+    {% if data.logo %}<img class="logo" src="{{ data.logo }}" alt="">{% endif %}
+    <h1 class="q" style="font:inherit;text-transform:none;margin:0">Will the Cleveland Browns win{% if next %} against the {{ next.opp }}{% endif %}?</h1>
+    <div class="a {{ v.tone }}">{{ v.answer }}</div>
+    <p class="line">{{ v.line }}</p>
+    {% if extra %}<p class="quiet">{{ extra }}</p>{% endif %}
+    {% if next and next.state == 'pre' %}<p class="quiet">Kickoff {{ next.when|date:"l, F j · g:i A" }}, {% if next.home %}at home{% else %}on the road{% endif %}. <span data-countdown="{{ next.when|date:'c' }}">…</span> to go.</p>{% endif %}
+    {% if data %}
+    <div class="facts">
+      <div class="fact"><b>{{ data.record|default:"–" }}</b><span>this season</span></div>
+      <div class="fact"><b>{% if since_win is not None %}{{ since_win }}{% else %}∞{% endif %}</b><span>days since a win</span></div>
+      <div class="fact"><b>0</b><span>Super Bowl appearances</span></div>
+    </div>
+    {% if recent %}
+    <div class="recent">
+      <h2 style="font-size:1rem">Recent results</h2>
+      {% for g in recent %}<div class="r"><span>{% if g.home %}vs{% else %}at{% endif %} {{ g.opp }}</span><b>{% if g.won %}W{% else %}L{% endif %} {{ g.us }}–{{ g.them }}</b></div>{% endfor %}
+    </div>
+    {% endif %}
+    {% endif %}
+    <p class="quiet" style="margin-top:2rem;font-size:.85rem">Live from ESPN. The answer is not guaranteed. It's usually right, though.</p>
+  </div>
+</main>
+{% endblock %}

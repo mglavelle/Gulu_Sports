@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}Everyone's picks · {{ slate.name }}{% endblock %}
+{% block bodyattrs %}{% if any_live %} data-refresh="60"{% endif %}{% endblock %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+<div class="card flush">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr>
+      <th class="sticky-col">#</th><th class="sticky-col" style="left:2.6rem">Player</th>
+      <th class="num">Pts</th><th class="num" title="Most points still possible">Max</th><th class="num">W-L</th>
+      {% for g in games %}<th title="{{ g }}"><div class="grid-game-head">
+        <span>{% if g.away.logo %}<img src="{{ g.away.logo }}" alt="">{% endif %}{{ g.away.abbreviation }}</span>
+        <span>{% if g.home.logo %}<img src="{{ g.home.logo }}" alt="">{% endif %}{{ g.home.abbreviation }}</span>
+        {% if g.is_final %}<span>{{ g.away_score }}-{{ g.home_score }}</span>{% elif g.is_live %}<span class="badge live">{{ g.away_score }}-{{ g.home_score }}</span>{% endif %}
+      </div></th>{% endfor %}
+      {% if tb_game %}<th class="num">TB</th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{% if r.user.pk == user.pk %}me{% endif %}">
+        <td class="rank sticky-col">{{ r.rank }}</td>
+        <td class="sticky-col" style="left:2.6rem"><b>{{ r.label }}</b>{% if r.label != r.user.display_name %}<br><small class="muted">{{ r.user.display_name }}</small>{% endif %}</td>
+        <td class="num"><b>{{ r.points }}</b></td>
+        <td class="num muted">{{ r.possible }}</td>
+        <td class="num">{{ r.wins }}-{{ r.losses }}</td>
+        {% for g in games %}{% with p=r.picks|get:g.id %}
+          <td>{% if p %}
+            {% if g.is_locked or r.user.pk == user.pk %}{% pick_result event g p as res %}
+              <span class="cell {{ res }}">{% with t=g|team_of:p.side %}{% if t.logo %}<img src="{{ t.logo }}" alt="">{% endif %}{{ t.abbreviation }}{% endwith %}{% if event.use_confidence %} <span>{{ p.confidence }}</span>{% endif %}</span>
+            {% else %}<span class="cell hidden" title="Picked. Hidden until kickoff.">{% include "_icon.html" with name="lock" %}<span class="sr">Picked, hidden until kickoff</span></span>{% endif %}
+          {% elif g.is_locked %}<span class="cell hidden" title="No pick">—</span>{% else %}<span class="cell hidden" title="Not picked yet">·</span>{% endif %}</td>
+        {% endwith %}{% endfor %}
+        {% if tb_game %}<td class="num">{% if tb_game.is_locked or r.user.pk == user.pk %}{{ r.tiebreaker|default_if_none:"–" }}{% elif r.tiebreaker is not None %}{% include "_icon.html" with name="lock" %}{% else %}–{% endif %}</td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+<p class="muted" style="margin-top:.75rem;max-width:68ch">A lock means that person has picked, but it stays hidden until the game kicks off. "Max" is the most points they can still reach.</p>
+{% endblock %}

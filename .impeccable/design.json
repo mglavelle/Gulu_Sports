@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T22:09:45+00:00",
+  "title": "Design System: Gulu Sports",
+  "extensions": {
+    "colorMeta": {
+      "felt": {
+        "role": "primary",
+        "displayName": "Rec-Room Felt",
+        "canonical": "#16432f",
+        "oklch": "oklch(34.5% 0.061 161.3)",
+        "tonalRamp": [
+          "oklch(15% 0.017 161.3)",
+          "oklch(26% 0.029 161.3)",
+          "oklch(37% 0.041 161.3)",
+          "oklch(48% 0.053 161.3)",
+          "oklch(60% 0.055 161.3)",
+          "oklch(72% 0.042 161.3)",
+          "oklch(84% 0.029 161.3)",
+          "oklch(95% 0.017 161.3)"
+        ],
+        "darkMode": "#12382a"
+      },
+      "felt-deep": {
+        "role": "primary",
+        "displayName": "Deep Felt",
+        "canonical": "#0f3123",
+        "oklch": "oklch(28.3% 0.048 163.4)",
+        "tonalRamp": [
+          "oklch(15% 0.013 163.4)",
+          "oklch(26% 0.022 163.4)",
+          "oklch(37% 0.032 163.4)",
+          "oklch(48% 0.042 163.4)",
+          "oklch(60% 0.043 163.4)",
+          "oklch(72% 0.033 163.4)",
+          "oklch(84% 0.022 163.4)",
+          "oklch(95% 0.013 163.4)"
+        ],
+        "darkMode": "#08180f"
+      },
+      "felt-ink": {
+        "role": "primary",
+        "displayName": "Felt Chalk",
+        "canonical": "#f4f5f0",
+        "oklch": "oklch(96.8% 0.007 115.7)",
+        "tonalRamp": [
+          "oklch(15% 0.002 115.7)",
+          "oklch(26% 0.003 115.7)",
+          "oklch(37% 0.004 115.7)",
+          "oklch(48% 0.006 115.7)",
+          "oklch(60% 0.006 115.7)",
+          "oklch(72% 0.005 115.7)",
+          "oklch(84% 0.003 115.7)",
+          "oklch(95% 0.002 115.7)"
+        ]
+      },
+      "felt-muted": {
+        "role": "primary",
+        "displayName": "Faded Felt",
+        "canonical": "#b9cfc2",
+        "oklch": "oklch(83.4% 0.030 159.8)",
+        "tonalRamp": [
+          "oklch(15% 0.008 159.8)",
+          "oklch(26% 0.014 159.8)",
+          "oklch(37% 0.020 159.8)",
+          "oklch(48% 0.026 159.8)",
+          "oklch(60% 0.027 159.8)",
+          "oklch(72% 0.021 159.8)",
+          "oklch(84% 0.014 159.8)",
+          "oklch(95% 0.008 159.8)"
+        ],
+        "darkMode": "#a9c2b4"
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Letterman Gold",
+        "canonical": "#f2b632",
+        "oklch": "oklch(81.1% 0.153 82.1)",
+        "tonalRamp": [
+          "oklch(15% 0.042 82.1)",
+          "oklch(26% 0.072 82.1)",
+          "oklch(37% 0.103 82.1)",
+          "oklch(48% 0.134 82.1)",
+          "oklch(60% 0.139 82.1)",
+          "oklch(72% 0.106 82.1)",
+          "oklch(84% 0.072 82.1)",
+          "oklch(95% 0.042 82.1)"
+        ]
+      },
+      "gold-soft": {
+        "role": "secondary",
+        "displayName": "Gold Wash",
+        "canonical": "#fdf1d3",
+        "oklch": "oklch(96.0% 0.041 88.8)",
+        "tonalRamp": [
+          "oklch(15% 0.011 88.8)",
+          "oklch(26% 0.020 88.8)",
+          "oklch(37% 0.028 88.8)",
+          "oklch(48% 0.036 88.8)",
+          "oklch(60% 0.038 88.8)",
+          "oklch(72% 0.029 88.8)",
+          "oklch(84% 0.020 88.8)",
+          "oklch(95% 0.011 88.8)"
+        ],
+        "darkMode": "#3a2f12"
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Thread",
+        "canonical": "#3d2c00",
+        "oklch": "oklch(30.5% 0.062 85.6)",
+        "tonalRamp": [
+          "oklch(15% 0.017 85.6)",
+          "oklch(26% 0.029 85.6)",
+          "oklch(37% 0.042 85.6)",
+          "oklch(48% 0.054 85.6)",
+          "oklch(60% 0.057 85.6)",
+          "oklch(72% 0.043 85.6)",
+          "oklch(84% 0.029 85.6)",
+          "oklch(95% 0.017 85.6)"
+        ],
+        "darkMode": "#fbe3a6"
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Scoreboard Red",
+        "canonical": "#c8402e",
+        "oklch": "oklch(56.5% 0.175 30.7)",
+        "tonalRamp": [
+          "oklch(15% 0.048 30.7)",
+          "oklch(26% 0.083 30.7)",
+          "oklch(37% 0.118 30.7)",
+          "oklch(48% 0.153 30.7)",
+          "oklch(60% 0.160 30.7)",
+          "oklch(72% 0.121 30.7)",
+          "oklch(84% 0.083 30.7)",
+          "oklch(95% 0.048 30.7)"
+        ],
+        "darkMode": "#ef6b57"
+      },
+      "red-soft": {
+        "role": "tertiary",
+        "displayName": "Red Wash",
+        "canonical": "#fbe7e3",
+        "oklch": "oklch(94.3% 0.023 31.1)",
+        "tonalRamp": [
+          "oklch(15% 0.006 31.1)",
+          "oklch(26% 0.011 31.1)",
+          "oklch(37% 0.015 31.1)",
+          "oklch(48% 0.020 31.1)",
+          "oklch(60% 0.021 31.1)",
+          "oklch(72% 0.016 31.1)",
+          "oklch(84% 0.011 31.1)",
+          "oklch(95% 0.006 31.1)"
+        ],
+        "darkMode": "#3a1b16"
+      },
+      "win": {
+        "role": "tertiary",
+        "displayName": "Field Green",
+        "canonical": "#1e7b4c",
+        "oklch": "oklch(51.8% 0.113 156.1)",
+        "tonalRamp": [
+          "oklch(15% 0.031 156.1)",
+          "oklch(26% 0.053 156.1)",
+          "oklch(37% 0.076 156.1)",
+          "oklch(48% 0.099 156.1)",
+          "oklch(60% 0.103 156.1)",
+          "oklch(72% 0.078 156.1)",
+          "oklch(84% 0.053 156.1)",
+          "oklch(95% 0.031 156.1)"
+        ],
+        "darkMode": "#4cc287"
+      },
+      "win-soft": {
+        "role": "tertiary",
+        "displayName": "Win Wash",
+        "canonical": "#e2f2e8",
+        "oklch": "oklch(94.6% 0.021 158.6)",
+        "tonalRamp": [
+          "oklch(15% 0.006 158.6)",
+          "oklch(26% 0.010 158.6)",
+          "oklch(37% 0.014 158.6)",
+          "oklch(48% 0.019 158.6)",
+          "oklch(60% 0.020 158.6)",
+          "oklch(72% 0.015 158.6)",
+          "oklch(84% 0.010 158.6)",
+          "oklch(95% 0.006 158.6)"
+        ],
+        "darkMode": "#12301f"
+      },
+      "royal": {
+        "role": "tertiary",
+        "displayName": "Royal Pennant",
+        "canonical": "#2f5fd0",
+        "oklch": "oklch(52.0% 0.183 263.8)",
+        "tonalRamp": [
+          "oklch(15% 0.050 263.8)",
+          "oklch(26% 0.086 263.8)",
+          "oklch(37% 0.123 263.8)",
+          "oklch(48% 0.159 263.8)",
+          "oklch(60% 0.166 263.8)",
+          "oklch(72% 0.126 263.8)",
+          "oklch(84% 0.086 263.8)",
+          "oklch(95% 0.050 263.8)"
+        ],
+        "darkMode": "#6b8ff0"
+      },
+      "slate": {
+        "role": "tertiary",
+        "displayName": "Slate Pennant",
+        "canonical": "#3d4a5c",
+        "oklch": "oklch(40.5% 0.035 256.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 256.6)",
+          "oklch(26% 0.016 256.6)",
+          "oklch(37% 0.023 256.6)",
+          "oklch(48% 0.030 256.6)",
+          "oklch(60% 0.032 256.6)",
+          "oklch(72% 0.024 256.6)",
+          "oklch(84% 0.016 256.6)",
+          "oklch(95% 0.009 256.6)"
+        ],
+        "darkMode": "#8796ab"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Chalk Ground",
+        "canonical": "#f4f5f0",
+        "oklch": "oklch(96.8% 0.007 115.7)",
+        "tonalRamp": [
+          "oklch(15% 0.002 115.7)",
+          "oklch(26% 0.003 115.7)",
+          "oklch(37% 0.004 115.7)",
+          "oklch(48% 0.006 115.7)",
+          "oklch(60% 0.006 115.7)",
+          "oklch(72% 0.005 115.7)",
+          "oklch(84% 0.003 115.7)",
+          "oklch(95% 0.002 115.7)"
+        ],
+        "darkMode": "#10261c"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ],
+        "darkMode": "#163126"
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Bench Grey",
+        "canonical": "#eceee7",
+        "oklch": "oklch(94.6% 0.010 119.6)",
+        "tonalRamp": [
+          "oklch(15% 0.003 119.6)",
+          "oklch(26% 0.005 119.6)",
+          "oklch(37% 0.006 119.6)",
+          "oklch(48% 0.008 119.6)",
+          "oklch(60% 0.009 119.6)",
+          "oklch(72% 0.007 119.6)",
+          "oklch(84% 0.005 119.6)",
+          "oklch(95% 0.003 119.6)"
+        ],
+        "darkMode": "#1c3a2d"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Chalk Line",
+        "canonical": "#d9ddd3",
+        "oklch": "oklch(89.2% 0.014 124.6)",
+        "tonalRamp": [
+          "oklch(15% 0.004 124.6)",
+          "oklch(26% 0.007 124.6)",
+          "oklch(37% 0.010 124.6)",
+          "oklch(48% 0.012 124.6)",
+          "oklch(60% 0.013 124.6)",
+          "oklch(72% 0.010 124.6)",
+          "oklch(84% 0.007 124.6)",
+          "oklch(95% 0.004 124.6)"
+        ],
+        "darkMode": "#2a3a31"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Jacket Ink",
+        "canonical": "#191c19",
+        "oklch": "oklch(22.2% 0.007 145.3)",
+        "tonalRamp": [
+          "oklch(15% 0.002 145.3)",
+          "oklch(26% 0.003 145.3)",
+          "oklch(37% 0.005 145.3)",
+          "oklch(48% 0.006 145.3)",
+          "oklch(60% 0.007 145.3)",
+          "oklch(72% 0.005 145.3)",
+          "oklch(84% 0.003 145.3)",
+          "oklch(95% 0.002 145.3)"
+        ],
+        "darkMode": "#e8ebe4"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Worn Ink",
+        "canonical": "#565c53",
+        "oklch": "oklch(46.7% 0.016 135.0)",
+        "tonalRamp": [
+          "oklch(15% 0.004 135.0)",
+          "oklch(26% 0.008 135.0)",
+          "oklch(37% 0.011 135.0)",
+          "oklch(48% 0.014 135.0)",
+          "oklch(60% 0.015 135.0)",
+          "oklch(72% 0.011 135.0)",
+          "oklch(84% 0.008 135.0)",
+          "oklch(95% 0.004 135.0)"
+        ],
+        "darkMode": "#a3ad9f"
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Royal",
+        "canonical": "#2f5fd0",
+        "oklch": "oklch(52.0% 0.183 263.8)",
+        "tonalRamp": [
+          "oklch(15% 0.050 263.8)",
+          "oklch(26% 0.086 263.8)",
+          "oklch(37% 0.123 263.8)",
+          "oklch(48% 0.159 263.8)",
+          "oklch(60% 0.166 263.8)",
+          "oklch(72% 0.126 263.8)",
+          "oklch(84% 0.086 263.8)",
+          "oklch(95% 0.050 263.8)"
+        ],
+        "darkMode": "#8fb0ff"
+      },
+      "hoist": {
+        "role": "neutral",
+        "displayName": "Hoist Black",
+        "canonical": "#191c19",
+        "oklch": "oklch(22.2% 0.007 145.3)",
+        "tonalRamp": [
+          "oklch(15% 0.002 145.3)",
+          "oklch(26% 0.003 145.3)",
+          "oklch(37% 0.005 145.3)",
+          "oklch(48% 0.006 145.3)",
+          "oklch(60% 0.007 145.3)",
+          "oklch(72% 0.005 145.3)",
+          "oklch(84% 0.003 145.3)",
+          "oklch(95% 0.002 145.3)"
+        ],
+        "darkMode": "#e8ebe4"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Graduate uppercase titles: page h1, event-row names, champion strip, auth title."
+      },
+      "display-band": {
+        "displayName": "Display Band",
+        "purpose": "Event name in the felt band."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "All big numbers: scores, points, rank, stats. Archivo 800 because Graduate's slashed zero reads as Ø."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and card titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, pick titles, field labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else, tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table heads and result-cell labels only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-outline",
+        "value": "outline: 3px solid var(--focus); outline-offset: 2px",
+        "purpose": "Global :focus-visible."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent)",
+        "purpose": "Focused inputs and selects."
+      },
+      {
+        "name": "chenille-stitch",
+        "value": "inset 0 0 0 2px var(--gold)",
+        "purpose": "Gold edge on weekly-win patches."
+      },
+      {
+        "name": "result-ring",
+        "value": "inset 0 0 0 3px var(--win)",
+        "purpose": "Winning square (muted for the leading square)."
+      },
+      {
+        "name": "nav-active",
+        "value": "inset 0 -3px 0 var(--felt-ink)",
+        "purpose": "Active top-bar link underline."
+      },
+      {
+        "name": "swap-flash",
+        "value": "0 0 0 4px var(--gold) -> transparent",
+        "purpose": "Select swapped by a confidence change."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-unfurl",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Pennant unfurl and swap flash."
+      },
+      {
+        "name": "pennant-unfurl",
+        "value": "900ms, 70ms stagger per flag, clip-path from zero width, fill backwards",
+        "purpose": "Signature: pennants unfurl once on load via WAAPI; skipped under prefers-reduced-motion."
+      },
+      {
+        "name": "swap-flash",
+        "value": "900ms",
+        "purpose": "Gold ring fade on the swapped points select, with aria-live announcement."
+      },
+      {
+        "name": "state-transition",
+        "value": "120-150ms on border-color and background-color",
+        "purpose": "Buttons and pick sides."
+      },
+      {
+        "name": "live-pulse",
+        "value": "1.4s infinite, opacity to .3",
+        "purpose": "Dot on the live badge."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "430px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "container",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Felt button for ordinary forward actions (sign in, create, add games).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Create event</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1.5px solid var(--line,#d9ddd3);background:var(--surface,#fff);color:var(--ink,#191c19);padding:.6rem 1rem;border-radius:8px;font:700 .95rem Archivo,ui-sans-serif,system-ui,sans-serif;line-height:1.2;min-height:44px;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-btn:focus-visible{outline:3px solid var(--focus,#2f5fd0);outline-offset:2px}.ds-btn-primary{background:var(--felt,#16432f);border-color:var(--felt,#16432f);color:var(--felt-ink,#f4f5f0)}.ds-btn-primary:hover{background:var(--felt-deep,#0f3123);border-color:var(--felt-deep,#0f3123)}"
+    },
+    {
+      "name": "Gold Save Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Commits your picks; lives in the felt save bar.",
+      "html": "<div class=\"ds-savebar\"><span>14 games still open</span><button class=\"ds-btn-gold\">Save picks</button></div>",
+      "css": ".ds-savebar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;background:var(--felt,#16432f);color:var(--felt-muted,#b9cfc2);padding:.8rem 16px;border-radius:10px;font:600 1rem Archivo,ui-sans-serif,system-ui,sans-serif}.ds-btn-gold{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--gold,#f2b632);background:var(--gold,#f2b632);color:#1a1400;padding:.6rem 1rem;border-radius:8px;font:700 .95rem Archivo,ui-sans-serif,system-ui,sans-serif;min-height:44px;cursor:pointer}.ds-btn-gold:hover{filter:brightness(1.05)}.ds-btn-gold:focus-visible{outline:3px solid var(--focus,#2f5fd0);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White outlined button for tools like Auto-fill by spread.",
+      "html": "<button class=\"ds-btn-sec\">Auto-fill by spread</button>",
+      "css": ".ds-btn-sec{display:inline-flex;align-items:center;border:1.5px solid var(--line,#d9ddd3);background:var(--surface,#fff);color:var(--ink,#191c19);padding:.6rem 1rem;border-radius:8px;font:700 .95rem Archivo,ui-sans-serif,system-ui,sans-serif;min-height:44px;cursor:pointer;transition:border-color .15s}.ds-btn-sec:hover{border-color:var(--muted,#565c53)}.ds-btn-sec:focus-visible{outline:3px solid var(--focus,#2f5fd0);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field with royal focus halo.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-label{display:block;font:700 .9rem Archivo,ui-sans-serif,system-ui,sans-serif;color:var(--ink,#191c19)}.ds-input{display:block;width:100%;margin-top:.3rem;font:400 1rem Archivo,ui-sans-serif,system-ui,sans-serif;color:var(--ink,#191c19);background:var(--surface,#fff);border:1.5px solid var(--line,#d9ddd3);border-radius:8px;padding:.6rem .75rem;min-height:44px;outline:none;caret-color:var(--felt,#16432f)}.ds-input:focus{border-color:var(--focus,#2f5fd0);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus,#2f5fd0) 25%,transparent)}"
+    },
+    {
+      "name": "Event Band with Folder Tabs",
+      "kind": "nav",
+      "refersTo": "event-band",
+      "description": "Felt band: Graduate event name, one status line, folder tabs cut into the ground.",
+      "html": "<section class=\"ds-band\"><h1>Lantern League</h1><div class=\"ds-status\"><span>NFL 2026</span><span>Next lock <b>Thu 8:15 PM</b></span></div><nav class=\"ds-tabs\"><a class=\"on\" href=\"#\">My picks</a><a href=\"#\">Everyone</a><a href=\"#\">Standings</a></nav></section>",
+      "css": ".ds-band{background:var(--felt,#16432f);color:var(--felt-ink,#f4f5f0);padding:1.4rem 16px 0;font-family:Archivo,ui-sans-serif,system-ui,sans-serif}.ds-band h1{font:clamp(1.9rem,6vw,3rem)/1 Graduate,Archivo,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 .35rem}.ds-status{color:var(--felt-muted,#b9cfc2);font-weight:600;display:flex;gap:.3rem .9rem;flex-wrap:wrap}.ds-status b{color:var(--felt-ink,#f4f5f0)}.ds-tabs{display:flex;gap:.25rem;margin-top:1.1rem}.ds-tabs a{color:var(--felt-muted,#b9cfc2);text-decoration:none;font-weight:700;padding:.7rem 1rem;border-radius:9px 9px 0 0;min-height:44px;display:inline-flex;align-items:center}.ds-tabs a:hover{color:var(--felt-ink,#f4f5f0)}.ds-tabs a:focus-visible{outline:3px solid var(--focus,#2f5fd0);outline-offset:2px}.ds-tabs a.on{background:var(--ground,#f4f5f0);color:var(--felt,#16432f)}"
+    },
+    {
+      "name": "Pick Row",
+      "kind": "custom",
+      "refersTo": "pick-side",
+      "description": "Two 56px team sides plus a points select; chosen side goes gold, empty select is dashed muted 'Pts'.",
+      "html": "<div class=\"ds-pick\"><label class=\"ds-side\"><input type=\"radio\" name=\"g\"><span>WSH</span><small>+1.5</small></label><label class=\"ds-side\"><input type=\"radio\" name=\"g\" checked><span>NYG</span><small>-1.5</small></label><select class=\"ds-pts\" aria-label=\"Points\"><option value=\"\" selected>Pts</option><option>14</option></select><select class=\"ds-pts filled\" aria-label=\"Points\"><option>14</option></select></div>",
+      "css": ".ds-pick{display:grid;grid-template-columns:1fr 1fr 76px 76px;gap:.5rem;align-items:center;background:var(--surface,#fff);border:1px solid var(--line,#d9ddd3);border-radius:10px;padding:.75rem .85rem;font-family:Archivo,ui-sans-serif,system-ui,sans-serif}.ds-side{position:relative;display:flex;gap:.5rem;min-height:56px;align-items:center;border:2px solid var(--line,#d9ddd3);border-radius:8px;padding:.4rem .65rem;font-weight:700;cursor:pointer;transition:border-color .12s,background-color .12s}.ds-side:hover{border-color:var(--muted,#565c53)}.ds-side small{margin-left:auto;color:var(--muted,#565c53);font-weight:700}.ds-side input{position:absolute;opacity:0}.ds-side:has(input:checked){border-color:var(--gold,#f2b632);background:var(--gold-soft,#fdf1d3)}.ds-side:has(input:focus-visible){outline:3px solid var(--focus,#2f5fd0);outline-offset:2px}.ds-pts{width:76px;min-height:56px;text-align:center;border:2px dashed var(--felt,#16432f);border-radius:8px;background:var(--surface,#fff);color:var(--muted,#565c53);font:600 1rem Archivo,ui-sans-serif,system-ui,sans-serif}.ds-pts.filled{border-style:solid;color:var(--felt,#16432f);font:800 1.35rem/1 Archivo,sans-serif}.ds-pts:focus{outline:none;border-color:var(--focus,#2f5fd0);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus,#2f5fd0) 25%,transparent)}"
+    },
+    {
+      "name": "Pennant Strip",
+      "kind": "custom",
+      "refersTo": "pennant",
+      "description": "Signature: tapered felt pennants whose length is points from zero; yours is gold; 7px hoist strip.",
+      "html": "<div class=\"ds-pennants\"><div class=\"ds-pn\"><span class=\"r\">1</span><span class=\"w\">Cormac Larkhollow</span><span class=\"t\"><i style=\"--len:100%\"></i><b>3</b></span></div><div class=\"ds-pn royal\"><span class=\"r\">2</span><span class=\"w\">Saffron Quillfeather</span><span class=\"t\"><i style=\"--len:33%\"></i><b>1</b></span></div><div class=\"ds-pn me\"><span class=\"r\">3</span><span class=\"w\">You</span><span class=\"t\"><i style=\"--len:0%\"></i><b>0</b></span></div></div>",
+      "css": ".ds-pennants{display:grid;gap:4px;max-width:640px;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-pn{display:grid;grid-template-columns:1.3rem minmax(5.5rem,9.5rem) minmax(0,1fr);gap:.6rem;align-items:center;min-height:28px}.ds-pn .r{font:800 .85rem Archivo,sans-serif;color:var(--muted,#565c53);text-align:right}.ds-pn .w{font-weight:700;font-size:.9rem}.ds-pn.me .w{font-weight:800}.ds-pn .t{display:flex;align-items:center;gap:.45rem}.ds-pn i{position:relative;width:calc(var(--len) * .86);min-width:7px;height:26px;background:var(--felt,#16432f);clip-path:polygon(0 0,100% 50%,0 100%)}.ds-pn i::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--hoist,#191c19)}.ds-pn.royal i{background:var(--royal,#2f5fd0)}.ds-pn.me i{background:var(--gold,#f2b632)}.ds-pn .t b{font-weight:800;font-size:.9rem}"
+    },
+    {
+      "name": "Standings Row with Chenille Patches",
+      "kind": "card",
+      "refersTo": "standings-row",
+      "description": "56px row with tapered bar and round gold-stitched W patches for weekly wins.",
+      "html": "<div class=\"ds-st me\"><span class=\"rk\">1</span><span class=\"who\"><b>You</b><span class=\"bar\" style=\"--len:80%\"></span><span class=\"patches\"><span class=\"patch\">W</span><span class=\"patch\">W</span></span></span><span class=\"pts\">42</span></div>",
+      "css": ".ds-st{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.75rem;align-items:center;min-height:56px;padding:.35rem .75rem;background:var(--surface,#fff);border:1px solid var(--line,#d9ddd3);border-radius:8px;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-st.me{background:var(--gold-soft,#fdf1d3);border-color:transparent}.ds-st .rk{font:800 1rem/1 Archivo,sans-serif;color:var(--muted,#565c53)}.ds-st .who b{display:block}.ds-st .bar{display:block;height:12px;margin-top:.3rem;width:var(--len);min-width:6px;background:var(--felt,#16432f);clip-path:polygon(0 0,100% 50%,0 100%)}.ds-st.me .bar{background:var(--gold,#f2b632)}.ds-st .patches{display:inline-flex;gap:3px;margin-top:.3rem}.ds-st .patch{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--felt,#16432f);color:var(--gold,#f2b632);font:11px/1 Graduate,Archivo,sans-serif;box-shadow:inset 0 0 0 2px var(--gold,#f2b632)}.ds-st .pts{font:800 1.45rem/1 Archivo,sans-serif;text-align:right}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "One colour, one job: neutral, win, loss/locked, you, live.",
+      "html": "<span class=\"ds-badge\">Final</span> <span class=\"ds-badge win\">Won</span> <span class=\"ds-badge loss\">Locked</span> <span class=\"ds-badge you\">You</span> <span class=\"ds-badge live\">Live</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:6px;font:700 .78rem Archivo,ui-sans-serif,system-ui,sans-serif;background:var(--surface-2,#eceee7);color:var(--muted,#565c53)}.ds-badge.win{background:var(--win-soft,#e2f2e8);color:var(--win,#1e7b4c)}.ds-badge.loss{background:var(--red-soft,#fbe7e3);color:var(--red,#c8402e)}.ds-badge.you{background:var(--gold-soft,#fdf1d3);color:var(--gold-ink,#3d2c00)}.ds-badge.live{background:var(--red,#c8402e);color:#fff}.ds-badge.live::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Letter Jacket",
+    "overview": "The pool's identity is the rec-room wall of felt pennants and letter-jacket patches, while the screen itself stays an obvious, standard app. Felt green is laid down flat at page scale (top bar, event band, save bar) and everything you operate sits on a pale chalk ground in plain white rows. The world lives in a few drawn objects (tapered pennants, round chenille patches, folder tabs cut out of the felt band, Graduate block-letter titles), never in texture or decoration around the controls.\n\nDensity is phone-first and generous for older relatives: one shared 56px row module for pick sides, points selects, standings rows and owner rows; 44px minimum hit targets everywhere else. Every colour has exactly one job, so state reads at a glance without a legend: gold is you, red is locked or lost, green is right, felt is the house. Rank always reads on one fixed scale from zero, so a pennant's length is literally its points.\n\nConfirmed rejections from the direction: the category default of dark navy fantasy cards with a neon accent, and the grey dashboard with one accent. No grain, no gradients, no emoji.",
+    "keyCharacteristics": [
+      "Flat felt shell (top bar, event band, sticky save bar), chalk ground, white rows.",
+      "One colour, one job: gold = you, red = locked/loss, win green = right, royal/slate = pennant cloth only.",
+      "Graduate block letters for titles only; Archivo for everything else, tabular numerals throughout.",
+      "Signature: felt pennants whose length is points from zero, unfurling once on load; chenille \"W\" patches for weekly wins.",
+      "One shared 56px row module; points spent down as a visible budget.",
+      "Light chalk ground by default; dark mode is deep felt, not black."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour, One Job Rule",
+        "body": "Gold is you, red is locked or loss, win green is right, felt is the house. A saturated colour never appears in a second role; if a new state needs colour, it needs a new meaning, not a borrowed one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pennant Cloth Rule",
+        "body": "Royal and slate exist only as pennant cloth. They are not accents, links, or buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Felt Rule",
+        "body": "Felt is laid flat at page scale: no grain, gradients, or textures on felt or ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Titles-Only Rule",
+        "body": "Graduate sets titles and the Browns answer, nothing else: no buttons, labels, body, or numbers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Zero Rule",
+        "body": "Big numbers use Archivo 800, never Graduate, because Graduate's slashed zero reads as Ø.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Lift Rule",
+        "body": "Nothing floats. Surfaces separate by felt, chalk and a 1px line; shadows are only inset rings or focus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every saturated colour one meaning: gold (#f2b632) for you, red (#c8402e) for locked/loss, win (#1e7b4c) for right, felt (#16432f) for the house.",
+      "Do build list rows on the 56px row module and keep every tap target at least 44px.",
+      "Do draw rank on one scale from zero: a pennant or bar's length is its points.",
+      "Do set titles in Graduate uppercase and every number in Archivo 800 with tabular numerals.",
+      "Do keep felt flat and full-bleed at page scale: top bar, event band, save bar.",
+      "Do use the drawn 2px-stroke SVG sprite for icons and guard motion behind prefers-reduced-motion.",
+      "Do make dark mode deep felt (#10261c ground), not black."
+    ],
+    "donts": [
+      "Don't use dark navy fantasy cards with a neon accent, or a grey dashboard with one accent.",
+      "Don't use gold for decoration or generic calls to action; the gold G brand mark (and favicon) is the single identity exception.",
+      "Don't use royal or slate anywhere but pennant cloth.",
+      "Don't set numbers in Graduate; its slashed zero reads as Ø.",
+      "Don't add grain, gradients, or drop shadows to felt or rows.",
+      "Don't use emoji or glyph characters as icons.",
+      "Don't let an empty points select look filled; empty is dashed, muted, and reads \"Pts\"."
+    ]
+  }
+}

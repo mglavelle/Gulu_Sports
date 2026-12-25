@@ -1,0 +1,12 @@
+# docker compose up -d --build   (or use the Unraid template in unraid/)
+services:
+  gulu-sports:
+    build: .
+    image: ghcr.io/mglavelle/gulu_sports:latest
+    container_name: gulu-sports
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8765:8000"
+    volumes:
+      - ./data:/data

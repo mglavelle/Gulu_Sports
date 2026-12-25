@@ -1,0 +1,11 @@
+{% if pennants %}
+<div class="pennants" aria-label="Season leaders">
+  {% for p in pennants %}
+  <div class="pennant{% if p.me %} me{% endif %}" data-tone="{{ p.tone }}">
+    <span class="rank">{{ p.rank }}</span>
+    <span class="who">{% if p.me %}You{% else %}{{ p.label }}{% endif %}</span>
+    <span class="track"><span class="flag" style="--len: {{ p.len }}%" aria-hidden="true"></span><b>{{ p.points }}</b></span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

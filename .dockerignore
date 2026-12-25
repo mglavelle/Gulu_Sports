@@ -1,0 +1,9 @@
+.venv
+.git
+.github
+data
+staticfiles
+**/__pycache__
+.env
+*.sqlite3*
+unraid

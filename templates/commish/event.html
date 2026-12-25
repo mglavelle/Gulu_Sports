@@ -1,0 +1,149 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}Manage {{ event.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="row" style="gap:.5rem;margin-bottom:.25rem"><span class="badge accent">{{ event.get_kind_display }}</span><span class="badge">{{ event.get_sport_display }} · {{ event.season }}</span></div>
+  <h1>{{ event.name }}</h1></div>
+  <a class="btn" href="{{ event.get_absolute_url }}">View as member <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+</div>
+{% include "commish/_nav.html" %}
+
+<div class="two-col">
+<div class="stack">
+
+{# ------------------------------------------------ PICK'EM #}
+{% if event.kind == 'pickem' %}
+<div class="card">
+  <div class="card-head"><h2>Slates</h2><span class="muted">A slate = one NFL week, or the whole bowl season.</span></div>
+  <form method="get" action="{% url 'commish_import' event.slug %}" class="form-grid" style="align-items:end">
+    {% for f in query %}{% include "_field.html" with field=f %}{% endfor %}
+    <div class="field"><button class="btn btn-primary btn-block">Find games on ESPN</button></div>
+  </form>
+  {% for s in slates %}
+  <details style="border-top:1px solid var(--border);padding:.75rem 0" {% if forloop.last %}open{% endif %}>
+    <summary>{{ s.name }} <span class="muted">· {{ s.games.all|length }} games</span></summary>
+    <form method="post" action="{% url 'commish_slate' event.slug s.pk %}" class="row" style="margin:.6rem 0">{% csrf_token %}
+      <input type="hidden" name="action" value="rename">
+      <input type="text" name="name" value="{{ s.name }}" style="width:180px">
+      {% if event.use_tiebreaker %}<select name="tiebreaker" style="width:auto"><option value="">Tiebreaker: last game</option>{% for g in s.ordered_games %}<option value="{{ g.pk }}" {% if s.tiebreaker_game_id == g.pk %}selected{% endif %}>TB: {{ g }}</option>{% endfor %}</select>{% endif %}
+      <button class="btn btn-sm">Save</button>
+      <button class="btn btn-sm btn-danger" name="action" value="delete" data-confirm="Delete {{ s.name }} and all its picks?">Delete slate</button>
+    </form>
+    <table class="table">{% for g in s.ordered_games %}<tr>
+      <td>{{ g.kickoff|date:"D M j g:i A" }}</td><td>{% if g.title %}<small class="muted">{{ g.title }}</small><br>{% endif %}{{ g }}</td>
+      <td class="mono">{{ g.odds_details }}</td><td>{% include "events/_status.html" with game=g %}</td>
+      <td class="num"><form method="post" action="{% url 'commish_slate' event.slug s.pk %}" class="inline">{% csrf_token %}<input type="hidden" name="game" value="{{ g.pk }}"><button class="btn btn-sm btn-ghost btn-danger" name="action" value="remove_game" data-confirm="Remove {{ g }} from {{ s.name }}?"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Remove</span></button></form></td>
+    </tr>{% endfor %}</table>
+  </details>
+  {% empty %}<p class="muted" style="margin-top:1rem">No slates yet. Search ESPN above to add games.</p>{% endfor %}
+</div>
+{% endif %}
+
+{# ------------------------------------------------ SQUARES #}
+{% if event.kind == 'squares' %}
+<div class="card">
+  <div class="card-head"><h2>Game</h2></div>
+  {% if board.game %}<p><b>{{ board.game }}</b> · {{ board.game.kickoff|date:"D M j, g:i A" }}</p>{% else %}<p class="muted">No game chosen yet.</p>{% endif %}
+  <form method="get" action="{% url 'commish_import' event.slug %}" class="form-grid" style="align-items:end">
+    {% for f in query %}{% include "_field.html" with field=f %}{% endfor %}
+    <div class="field"><button class="btn btn-primary btn-block">Find game on ESPN</button></div>
+  </form>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Board</h2>
+    <div class="row">
+      <form method="post" action="{% url 'commish_board' event.slug %}" class="inline">{% csrf_token %}<button class="btn btn-sm" name="action" value="fill_random" data-confirm="Hand out every empty square evenly to members at random?">Fill empty squares</button></form>
+      {% if board.numbers_drawn %}
+      <form method="post" action="{% url 'commish_board' event.slug %}" class="inline">{% csrf_token %}<button class="btn btn-sm btn-danger" name="action" value="clear_numbers" data-confirm="Clear the drawn numbers?">Clear numbers</button></form>
+      {% else %}
+      <form method="post" action="{% url 'commish_board' event.slug %}" class="inline">{% csrf_token %}<button class="btn btn-sm btn-primary" name="action" value="draw" data-confirm="Draw random numbers and lock the board?">Draw numbers &amp; lock</button></form>
+      {% endif %}
+    </div>
+  </div>
+  <form method="post" action="{% url 'commish_board' event.slug %}">{% csrf_token %}<input type="hidden" name="action" value="settings">
+    <div class="form-grid">{% for f in board_form %}{% include "_field.html" with field=f %}{% endfor %}</div>
+    <button class="btn">Save board settings</button>
+  </form>
+  <hr>
+  <h3>Assign a square</h3>
+  <form method="post" action="{% url 'commish_board' event.slug %}" class="row">{% csrf_token %}<input type="hidden" name="action" value="assign">
+    <label style="margin:0">Row <input type="number" name="row" min="0" max="9" style="width:70px" required></label>
+    <label style="margin:0">Col <input type="number" name="col" min="0" max="9" style="width:70px" required></label>
+    <select name="user" style="width:auto"><option value="">(empty)</option>{% for m in members %}<option value="{{ m.user.pk }}">{{ m.user.display_name }}</option>{% endfor %}</select>
+    <button class="btn btn-sm">Set</button>
+  </form>
+  <p class="muted" style="margin-top:.5rem">Rows/cols are positions 0–9 counted from the top-left, not the drawn digits.</p>
+</div>
+{% endif %}
+
+{# ------------------------------------------------ TAKEOVER #}
+{% if event.kind == 'takeover' %}
+<div class="card">
+  <div class="card-head"><h2>Tournament</h2>
+    <form method="post" action="{% url 'commish_takeover' event.slug %}" class="inline">{% csrf_token %}<button class="btn btn-sm btn-primary" name="action" value="import">Import {{ event.season }} bracket from ESPN</button></form>
+  </div>
+  <p class="muted">Imports every NCAA tournament game ESPN has between Mar 14 and Apr 10, {{ event.season }}. Later-round matchups get added automatically as they're set. Lines are saved before tip-off. If ESPN has no line, enter one here (home team's spread, e.g. <span class="kbd">-6.5</span>).</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Tip</th><th>Game</th><th>Home spread</th><th>Status</th></tr></thead>
+    {% for g in games %}<tr>
+      <td><small>{{ g.kickoff|date:"M j g:i A" }}</small></td>
+      <td>{% if g.away_rank %}<small class="muted">{{ g.away_rank }}</small> {% endif %}{{ g.away.abbreviation }} @ {% if g.home_rank %}<small class="muted">{{ g.home_rank }}</small> {% endif %}{{ g.home.abbreviation }}</td>
+      <td><form method="post" action="{% url 'commish_game' event.slug g.pk %}" class="row" style="gap:.3rem">{% csrf_token %}<input type="text" name="home_spread" value="{{ g.home_spread|default_if_none:'' }}" style="width:80px;padding:.3rem .5rem" placeholder="—"><button class="btn btn-sm">Set</button></form></td>
+      <td>{% include "events/_status.html" with game=g %}{% if g.is_final %} {{ g.away_score }}-{{ g.home_score }}{% endif %}</td>
+    </tr>{% empty %}<tr><td class="empty" colspan="4">No games yet. Import the bracket once it's announced (Selection Sunday).</td></tr>{% endfor %}
+  </table></div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Starting teams</h2>
+    <form method="post" action="{% url 'commish_takeover' event.slug %}" class="row" style="gap:.35rem">{% csrf_token %}
+      <select name="leftover" style="width:auto;padding:.35rem .5rem;font-size:.85rem"><option value="house">Leftover teams → house</option><option value="spread">Leftover teams → dealt too (uneven)</option></select>
+      <button class="btn btn-sm btn-primary" name="action" value="deal" data-confirm="Randomly deal all first-round teams? This replaces current assignments.">Deal teams randomly</button>
+    </form>
+  </div>
+  <div class="table-wrap"><table class="table">
+    {% for o in ownerships %}<tr><td>{% include "_team.html" with team=o.team sm=True %}</td><td>
+      <form method="post" action="{% url 'commish_takeover' event.slug %}" class="row" style="gap:.3rem">{% csrf_token %}<input type="hidden" name="action" value="assign"><input type="hidden" name="ownership" value="{{ o.pk }}">
+        <select name="user" style="width:auto;padding:.3rem .5rem">{% for m in members %}<option value="{{ m.user.pk }}" {% if o.user_id == m.user.pk %}selected{% endif %}>{{ m.user.display_name }}</option>{% endfor %}<option value="" {% if not o.user_id %}selected{% endif %}>House</option></select>
+        <button class="btn btn-sm">Set</button></form></td></tr>
+    {% empty %}<tr><td class="empty">Not dealt yet.</td></tr>{% endfor %}
+  </table></div>
+</div>
+{% endif %}
+
+</div>
+
+{# ------------------------------------------------ SIDEBAR #}
+<div class="stack">
+  <div class="card">
+    <div class="card-head"><h2>Members <span class="muted">({{ members|length }})</span></h2></div>
+    {% if members %}
+    <form method="post" action="{% url 'commish_members' event.slug %}">{% csrf_token %}
+      <input type="hidden" name="action" value="save">
+      <table class="table">
+        <thead><tr><th>Player / team name</th><th>Paid</th><th></th></tr></thead>
+        {% for m in members %}<tr>
+          <td style="white-space:normal"><b>{{ m.user.display_name }}</b><input type="text" name="team_{{ m.pk }}" value="{{ m.team_name }}" placeholder="Team name (optional)" style="margin-top:.25rem;padding:.35rem .5rem;font-size:.85rem"></td>
+          <td><input type="checkbox" name="paid_{{ m.pk }}" {% if m.paid %}checked{% endif %}></td>
+          <td><button class="btn btn-sm btn-ghost btn-danger" name="action" value="remove:{{ m.pk }}" data-confirm="Remove {{ m.user.display_name }}? Their picks stay but won't count."><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Remove</span></button></td>
+        </tr>{% endfor %}
+      </table>
+      <button class="btn btn-sm" style="margin-top:.5rem">Save members</button>
+    </form>
+    {% endif %}
+    {% if non_members %}
+    <hr>
+    <form method="post" action="{% url 'commish_members' event.slug %}">{% csrf_token %}<input type="hidden" name="action" value="add">
+      <label>Add people</label>
+      <div class="checklist">{% for u in non_members %}<label><input type="checkbox" name="users" value="{{ u.pk }}"> {{ u.display_name }} <small class="muted">{{ u.email }}</small></label>{% endfor %}</div>
+      <button class="btn btn-sm btn-primary" style="margin-top:.5rem">Add selected</button>
+    </form>
+    {% endif %}
+    <p class="muted" style="margin-top:.75rem;font-size:.85rem">Need someone new? <a href="{% url 'commish_users' %}">Invite them</a>.</p>
+  </div>
+  <div class="card">
+    <h2>Settings</h2>
+    <form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn" name="save_settings" value="1">Save settings</button></form>
+  </div>
+</div>
+</div>
+{% endblock %}

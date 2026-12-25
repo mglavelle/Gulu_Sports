@@ -1,0 +1,17 @@
+{% extends "registration/_auth.html" %}
+{% block title %}Sign in · {{ SITE_NAME }}{% endblock %}
+{% block auth %}
+<h1>Welcome back</h1>
+<p class="lede">Sign in with your email.</p>
+<form method="post">{% csrf_token %}
+  {% if form.errors %}<div class="alert error" style="margin-bottom:1rem">That email and password don't match.</div>{% endif %}
+  {% include "_field.html" with field=form.username %}
+  {% include "_field.html" with field=form.password %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+</form>
+<div class="auth-links">
+  <a href="{% url 'password_reset' %}">Forgot password?</a>
+  {% if REGISTRATION_OPEN %}<a href="{% url 'register' %}">Create an account</a>{% endif %}
+</div>
+{% endblock %}

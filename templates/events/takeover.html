@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}{{ event.name }}{% endblock %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+{% include "events/_rules.html" %}
+{% if champ %}
+<div class="champ">{% include "_icon.html" with name="flag" %}<h2>{% if champ.to_owner.pk == user.pk %}You win{% else %}{{ champ.to_owner.display_name|default:"The house" }} wins{% endif %} with {{ champ.winner.name }}</h2></div>
+{% endif %}
+
+<div class="two-col">
+  <div>
+    <div class="card-head"><h2>Owners</h2><span class="muted">{{ alive_count }} teams alive · {{ takeovers }} takeover{{ takeovers|pluralize }}</span></div>
+    <div class="owner-list">
+      {% for b in table %}
+      <div class="owner{% if b.member.user.pk == user.pk %} me{% endif %}{% if not b.alive %} out{% endif %}">
+        <span class="avatar">{{ b.member.label|initials }}</span>
+        <div><b>{{ b.member.label }}</b><div class="muted" style="font-size:.85rem">{{ b.alive|length }} alive · started with {{ b.original|length }}</div></div>
+        <div class="teams">{% for t in b.alive %}<span class="chip">{% if t.logo %}<img src="{{ t.logo }}" alt="">{% endif %}{% with s=seeds|get:t.id %}{% if s %}{{ s }} {% endif %}{% endwith %}{{ t.abbreviation }}</span>{% endfor %}</div>
+      </div>
+      {% empty %}<p class="muted">No members yet.</p>{% endfor %}
+    </div>
+    <p class="muted" style="margin-top:1rem;max-width:68ch">When two teams play, whoever owns the team that <b>covers the spread</b> takes over the team that <b>wins</b>. A push leaves the winner where it is. Whoever owns the champion wins the pool.</p>
+  </div>
+
+  <div class="stack">
+    {% if upcoming %}
+    <div>
+      <div class="card-head"><h2>Up next</h2></div>
+      <div class="feed">
+        {% for r in upcoming %}{% with g=r.game %}
+        <div class="feed-item">
+          <div class="pick-meta" style="margin-bottom:.4rem"><span class="title">{{ r.round }}</span>{% if g.is_live %}<span class="badge live">{{ g.status_detail|default:"Live" }}</span>{% else %}<span>{{ g.kickoff|date:"D M j · g:i A" }}</span>{% endif %}</div>
+          <div class="vs">
+            <div>{% include "_team.html" with team=g.away seed=g.away_rank %}<div class="muted" style="font-size:.8rem">{{ r.away_owner.display_name|default:"House" }} · {{ g|spread_for:"away"|default:"no line yet" }}</div></div>
+            <div style="font:var(--num);font-size:1.1rem">{% if g.state != 'pre' %}{{ g.away_score }}–{{ g.home_score }}{% else %}vs{% endif %}</div>
+            <div class="r">{% include "_team.html" with team=g.home seed=g.home_rank %}<div class="muted" style="font-size:.8rem">{{ r.home_owner.display_name|default:"House" }} · {{ g|spread_for:"home"|default:"no line yet" }}</div></div>
+          </div>
+        </div>
+        {% endwith %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    <div>
+      <div class="card-head"><h2>Results</h2></div>
+      <div class="feed">
+        {% for r in finished %}{% with g=r.game res=r.result %}
+        <div class="feed-item{% if res.takeover %} takeover{% endif %}">
+          <div class="pick-meta" style="margin-bottom:.3rem"><span class="title">{{ r.round }}</span><span>{{ g.away.abbreviation }} {{ g.away_score }}, {{ g.home.abbreviation }} {{ g.home_score }}</span><span>line {{ g.home.abbreviation }} {{ g|spread_for:"home"|default:"none" }}</span></div>
+          {% if res %}
+            {% if res.takeover %}
+              <b style="display:inline-flex;gap:.3rem;align-items:center">{% include "_icon.html" with name="swap" %}Takeover.</b> {{ res.covered.name }} covered, so <b>{{ res.to_owner.display_name|default:"the house" }}</b> takes {{ res.winner.name }} from {{ res.from_owner.display_name|default:"the house" }}.
+            {% elif res.push %}Push. {{ res.winner.name }} stays with {{ res.to_owner.display_name|default:"the house" }}.
+            {% else %}{{ res.winner.name }} won and covered. Stays with <b>{{ res.to_owner.display_name|default:"the house" }}</b>.{% endif %}
+          {% endif %}
+        </div>
+        {% endwith %}{% empty %}<p class="muted">Nothing's been played yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block band %}
+<section class="band">
+  <div class="band-inner" style="padding-bottom:1.4rem">
+    <h1>Hey, {{ user.display_name }}</h1>
+    <div class="status">{% with n=cards|length %}{% if n %}<span>You're in {{ n }} event{{ n|pluralize }}.</span>{% for c in cards %}{% if c.needs_picks %}<span><b>{{ c.event.name }}</b> needs picks.</span>{% endif %}{% endfor %}{% else %}<span>No events yet.</span>{% endif %}{% endwith %}</div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+{% if cards %}
+<div class="events">
+  {% for c in cards %}{% with ev=c.event %}
+  <a class="event-row{% if c.needs_picks %} needs{% endif %}" href="{{ ev.get_absolute_url }}">
+    <span class="name">{{ ev.name }}</span>
+    <span class="what">
+      {{ ev.get_kind_display }} · {{ ev.season }}
+      {% if ev.kind == 'pickem' and c.slate %} · {{ c.slate.name }}: {{ c.picked }}/{{ c.total }} picked{% endif %}
+      {% if ev.kind == 'squares' and c.board.game %} · {{ c.board.game }}{% endif %}
+    </span>
+    <span class="state">
+      {% if ev.kind == 'pickem' %}
+        {% if c.needs_picks and c.next_lock %}<span><span class="muted" style="font-weight:600">locks in</span> <span data-countdown="{{ c.next_lock|date:'c' }}">…</span></span>{% elif c.slate %}<span class="muted">All set</span>{% endif %}
+      {% elif ev.kind == 'squares' %}<span><span class="big">{{ c.my_squares|default:0 }}</span> <span class="muted">squares</span></span>
+      {% else %}<span><span class="big">{{ c.alive }}</span> <span class="muted">alive</span></span>{% endif %}
+      <span class="go">{% include "_icon.html" with name="chevron" %}</span>
+    </span>
+  </a>
+  {% endwith %}{% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <h2>The commish hasn't put you in anything yet</h2>
+  <p>Sit tight. In the meantime, find out <a href="{% url 'browns' %}">whether the Browns will win</a>. (Spoiler.)</p>
+</div>
+{% endif %}
+{% if user.is_staff %}
+<div class="section-title"><h2>Commissioner</h2><a class="btn btn-sm btn-primary" href="{% url 'commish_event_create' %}">{% include "_icon.html" with name="plus" %}New event</a></div>
+{% if others %}<div class="events">{% for ev in others %}<a class="event-row" href="{{ ev.get_absolute_url }}"><span class="name">{{ ev.name }}</span><span class="what">{{ ev.get_kind_display }} · you're not a member</span><span class="state"><span class="go">{% include "_icon.html" with name="chevron" %}</span></span></a>{% endfor %}</div>
+{% else %}<p class="muted">You're in every active event.</p>{% endif %}
+{% endif %}
+{% endblock %}

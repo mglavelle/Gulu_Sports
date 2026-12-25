@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+<div class="card empty"><h2>No games yet</h2><p>The commissioner hasn't loaded any games. Check back closer to kickoff.</p>
+{% if user.is_staff %}<a class="btn btn-primary" href="{% url 'commish_event' event.slug %}">Add games</a>{% endif %}</div>
+{% endblock %}

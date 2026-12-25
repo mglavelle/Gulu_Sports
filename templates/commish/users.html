@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Users · Commish{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Users</h1><p class="muted">Invite people and add them to events.</p></div></div>
+{% include "commish/_nav.html" %}
+<div class="two-col">
+  <div class="card flush">
+    <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Events</th><th>Last seen</th><th></th></tr></thead>
+      <tbody>
+      {% for p in people %}
+        <tr>
+          <td><b>{{ p.display_name }}</b>{% if p.is_staff %} <span class="badge accent">Commish</span>{% endif %}{% if not p.is_active %} <span class="badge loss">Disabled</span>{% endif %}{% if not p.has_usable_password %} <span class="badge warn">Invited</span>{% endif %}<br><small class="muted">{{ p.email }}</small></td>
+          <td style="white-space:normal">{% for m in p.memberships.all %}<span class="badge" style="margin:.1rem">{{ m.event.name }}</span>{% empty %}<span class="muted">—</span>{% endfor %}
+            {% if events %}<form method="post" action="{% url 'commish_user_action' p.pk %}" class="row" style="margin-top:.35rem;gap:.35rem">{% csrf_token %}
+              <input type="hidden" name="action" value="add_event">
+              <select name="event" style="width:auto;padding:.3rem .5rem;font-size:.85rem">{% for ev in events %}<option value="{{ ev.pk }}">{{ ev.name }}</option>{% endfor %}</select>
+              <button class="btn btn-sm">Add</button></form>{% endif %}
+          </td>
+          <td><small class="muted">{{ p.last_login|date:"M j"|default:"never" }}</small></td>
+          <td>
+            <form method="post" action="{% url 'commish_user_action' p.pk %}" class="row" style="gap:.25rem;justify-content:flex-end">{% csrf_token %}
+              <button class="btn btn-sm" name="action" value="reset" title="Email a set/reset password link">Send link</button>
+              {% if p.pk != user.pk %}
+              <button class="btn btn-sm btn-ghost" name="action" value="toggle_staff" data-confirm="Change commissioner access for {{ p.display_name }}?">{% if p.is_staff %}Revoke commish{% else %}Make commish{% endif %}</button>
+              <button class="btn btn-sm btn-ghost btn-danger" name="action" value="toggle_active" data-confirm="{% if p.is_active %}Disable{% else %}Enable{% endif %} {{ p.display_name }}?">{% if p.is_active %}Disable{% else %}Enable{% endif %}</button>
+              {% endif %}
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Invite someone</h2>
+    <p class="muted">They get an email with a link to set their password.</p>
+    <form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-primary btn-block">Send invite</button></form>
+  </div>
+</div>
+{% endblock %}

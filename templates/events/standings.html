@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}Standings · {{ event.name }}{% endblock %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+{% include "events/_rules.html" %}
+<div class="standings">
+  {% for r in rows %}
+  <div class="st-row{% if r.user.pk == user.pk %} me{% endif %}">
+    <span class="rank">{{ r.rank }}</span>
+    <div class="who">
+      <b>{{ r.label }}{% if r.user.pk == user.pk %} <span class="badge you">You</span>{% endif %}</b>
+      <div class="bar" style="--len: {{ r.len }}%" aria-hidden="true"></div>
+      <div class="sub">
+        <span>{{ r.wins }}-{{ r.losses }}{% if event.against_spread %}-{{ r.pushes }}{% endif %}{% if r.pct is not None %} · {{ r.pct }}%{% endif %}</span>
+        {% if r.slate_wins %}<span class="patches" title="Weeks won">{% for i in r.slate_wins|times %}<span class="patch" aria-hidden="true">W</span>{% endfor %}<span class="sr">{{ r.slate_wins }} week{{ r.slate_wins|pluralize }} won</span></span>{% endif %}
+        {% if r.label != r.user.display_name %}<span>{{ r.user.display_name }}</span>{% endif %}
+      </div>
+    </div>
+    <span class="pts">{{ r.points }}</span>
+  </div>
+  {% empty %}<div class="card empty"><h2>No one's playing yet</h2><p>The commissioner hasn't added anyone.</p></div>
+  {% endfor %}
+</div>
+
+{% if slates|length > 1 %}
+<div class="section-title"><h2>Week by week</h2><span class="muted">Tap a week to see everyone's picks</span></div>
+<div class="card flush">
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th class="sticky-col">Player</th>{% for s in slates %}<th class="num"><a href="{% url 'slate_grid' event.slug s.pk %}">{{ s.name|cut:"Week " }}</a></th>{% endfor %}<th class="num">Total</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{% if r.user.pk == user.pk %}me{% endif %}"><td class="sticky-col"><b>{{ r.label }}</b></td>{% for s in slates %}<td class="num">{{ r.slate_points|get:s.id|default_if_none:"" }}</td>{% endfor %}<td class="num"><b>{{ r.points }}</b></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

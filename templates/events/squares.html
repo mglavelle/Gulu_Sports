@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}{{ event.name }}{% endblock %}
+{% block bodyattrs %}{% if game.is_live %} data-refresh="60"{% endif %}{% endblock %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+{% include "events/_rules.html" %}
+{% if game %}
+<div class="card" style="margin-bottom:1rem">
+  <div class="scorebox">
+    <div class="row">{% include "_team.html" with team=game.away %}{% if game.state != 'pre' %}<span class="big">{{ game.away_score }}</span>{% endif %}</div>
+    <div style="text-align:center">{% if game.is_live %}<span class="badge live">{{ game.status_detail|default:"Live" }}</span>{% elif game.is_final %}<span class="badge">{{ game.status_detail|default:"Final" }}</span>{% else %}<span class="muted" style="font-weight:600">{{ game.kickoff|date:"D M j · g:i A" }}</span>{% endif %}{% if game.title %}<div class="muted" style="font-size:.85rem">{{ game.title }}</div>{% endif %}</div>
+    <div class="row r">{% if game.state != 'pre' %}<span class="big">{{ game.home_score }}</span>{% endif %}{% include "_team.html" with team=game.home %}</div>
+  </div>
+</div>
+{% endif %}
+
+{% if results %}
+<div class="results">
+  {% for r in results %}
+  <div class="result{% if r.done %} done{% endif %}">
+    <div class="lbl">{{ r.label }}{% if r.prize %} · {{ r.prize }}{% endif %}</div>
+    {% if r.row is not None %}
+      <div class="who">{% if r.owner %}{% if r.owner.pk == user.pk %}You{% else %}{{ r.owner.display_name }}{% endif %}{% else %}Nobody claimed it{% endif %}</div>
+      <div class="muted" style="font-size:.85rem">{{ r.row_score }}–{{ r.col_score }}{% if not r.done %} · {% if r.key == 'final' %}if it ended now{% else %}in progress{% endif %}{% endif %}</div>
+    {% else %}<div class="muted">Not yet</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card-head">
+  <h2>The board</h2>
+  <div class="row" style="gap:.4rem">
+    <span class="badge">{{ taken }}/100 taken</span>
+    <span class="badge you">You have {{ mine }}{% if board.max_per_user %} of {{ board.max_per_user }}{% endif %}</span>
+    {% if board.numbers_drawn %}<span class="badge locked">{% include "_icon.html" with name="lock" %}Numbers drawn</span>{% elif board.is_open %}<span class="badge win">Open: tap a square to claim it</span>{% else %}<span class="badge locked">{% include "_icon.html" with name="lock" %}Closed</span>{% endif %}
+  </div>
+</div>
+{% if game %}<p class="muted" style="max-width:68ch">Across the top: <b>{% if board.cols_side == 'home' %}{{ game.home.short_name|default:game.home.name }}{% else %}{{ game.away.short_name|default:game.away.name }}{% endif %}</b>. Down the side: <b>{% if board.rows_side == 'home' %}{{ game.home.short_name|default:game.home.name }}{% else %}{{ game.away.short_name|default:game.away.name }}{% endif %}</b>. The last digit of each team's score picks the winning square.</p>{% endif %}
+<div class="squares-wrap">
+<form method="post">{% csrf_token %}
+<div class="squares">
+  <div class="hdr corner"></div>
+  {% for d in cols %}<div class="hdr">{% if d is not None %}{{ d }}{% else %}?{% endif %}</div>{% endfor %}
+  {% for row in grid %}
+    <div class="hdr">{% if row.digit is not None %}{{ row.digit }}{% else %}?{% endif %}</div>
+    {% for cell in row.cells %}{% with sq=cell.sq %}
+      <div class="sq{% if sq.user_id == user.pk %} mine{% elif sq.user_id %} taken{% elif board.is_open and not board.numbers_drawn %} open{% endif %}{% for w in cell.wins %}{% if w.done %} winner{% else %} leading{% endif %}{% endfor %}" title="{% if sq.user %}{{ sq.user.display_name }}{% else %}Open{% endif %}{% for w in cell.wins %} · {{ w.label }}{% endfor %}">
+        {% if cell.wins %}<svg class="icon flagged" aria-hidden="true"><use href="#i-star"/></svg>{% endif %}
+        {% if sq.user %}<span>{{ sq.user.display_name|initials }}</span>{% elif board.is_open and not board.numbers_drawn %}<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg>{% endif %}
+        {% if board.is_open and not board.numbers_drawn %}{% if not sq.user_id or sq.user_id == user.pk %}
+          <button formaction="{% url 'square_toggle' event.slug forloop.parentloop.counter0 forloop.counter0 %}" aria-label="{% if sq.user_id %}Give back{% else %}Claim{% endif %} square row {{ forloop.parentloop.counter }}, column {{ forloop.counter }}"></button>
+        {% endif %}{% endif %}
+      </div>
+    {% endwith %}{% endfor %}
+  {% endfor %}
+</div>
+</form>
+</div>
+
+{% if counts %}
+<div class="section-title"><h2>Who has what</h2></div>
+<div class="row" style="gap:.4rem">{% for u, n in counts %}<span class="chip"><span class="avatar" style="width:26px;height:26px;font-size:.72rem">{{ u.display_name|initials }}</span>{{ u.display_name }} · {{ n }}</span>{% endfor %}</div>
+{% endif %}
+{% endblock %}

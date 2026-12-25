@@ -1,0 +1,1 @@
+{% if game.is_live %}<span class="badge live">{{ game.status_detail|default:"Live" }}</span>{% elif game.is_final %}<span class="badge">{{ game.status_detail|default:"Final" }}</span>{% elif game.is_locked %}<span class="badge warn">Locked</span>{% else %}<span>{{ game.kickoff|date:"D M j · g:i A" }}</span>{% endif %}

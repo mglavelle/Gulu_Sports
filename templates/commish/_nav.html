@@ -1,0 +1,6 @@
+<nav class="subnav" aria-label="Commissioner">
+  <a href="{% url 'commish' %}" class="{% if request.resolver_match.url_name == 'commish' %}active{% endif %}">Dashboard</a>
+  <a href="{% url 'commish_users' %}" class="{% if request.resolver_match.url_name == 'commish_users' %}active{% endif %}">Users</a>
+  <a href="{% url 'commish_event_create' %}" class="{% if request.resolver_match.url_name == 'commish_event_create' %}active{% endif %}">New event</a>
+  <a href="{% url 'admin:index' %}">Raw admin</a>
+</nav>

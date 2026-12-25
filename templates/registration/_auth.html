@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block full %}
+<main class="auth">
+  <div class="card">
+    {% if messages %}<ul class="messages">{% for m in messages %}<li class="alert {{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block auth %}{% endblock %}
+  </div>
+</main>
+{% endblock %}

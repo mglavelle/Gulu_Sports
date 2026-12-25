@@ -1,0 +1,6 @@
+{% extends "registration/_auth.html" %}
+{% block auth %}
+<h1>Too many attempts</h1>
+<p class="lede">Sign-in is paused for 30 minutes after 5 wrong passwords. Try again later, or reset your password.</p>
+<p style="text-align:center;margin-top:1rem"><a class="btn btn-primary" href="{% url 'password_reset' %}">Reset password</a></p>
+{% endblock %}

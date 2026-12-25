@@ -1,0 +1,92 @@
+{% extends "base.html" %}{% load gulu %}
+{% block title %}{{ slate.name }} · {{ event.name }}{% endblock %}
+{% block bodyattrs %}{% if any_live %} data-refresh="60"{% endif %}{% endblock %}
+{% block band %}{% include "events/_band.html" %}{% endblock %}
+{% block content %}
+{% include "events/_pennants.html" %}
+{% sides as side_list %}
+<form method="post" {% if event.use_confidence %}data-confidence data-free="[{{ free_points|join:',' }}]"{% endif %}>{% csrf_token %}
+  {% if event.use_confidence %}
+  <div class="budget">
+    <span><span id="budget-left">{{ budget_left }}</span> of {{ budget_total }} points left <span class="muted">· <span id="pickcount"></span></span></span>
+    <span class="chips" id="budget-chips" data-total="{{ budget_total }}" data-used="{{ budget_used }}" aria-hidden="true">{% for i in budget_range %}<i{% if forloop.counter <= budget_used %} class="spent"{% endif %}></i>{% endfor %}</span>
+  </div>
+  {% endif %}
+  {% if not event.use_confidence or event.against_spread or open_count %}
+  <div class="row pick-tools" style="margin-bottom:.75rem">
+    {% if not event.use_confidence %}<span class="badge" id="pickcount"></span>{% endif %}
+    {% if event.against_spread %}<span class="badge">Against the spread</span>{% endif %}
+    <span class="spacer"></span>
+    {% if open_count and event.use_confidence %}
+      <button type="button" class="btn btn-sm" id="autofill" title="Pick every favorite, most points on the biggest spreads">Auto-fill by spread</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="clearpicks">Clear picks</button>
+    {% endif %}
+  </div>
+  {% endif %}
+  <p class="sr" aria-live="polite" id="live"></p>
+  <div class="pick-list">
+  {% for r in rows %}{% with g=r.game p=r.pick %}
+    <div class="pick{% if g.is_locked %} locked{% endif %}" {% if not g.is_locked %}data-open{% endif %} data-spread="{{ g.home_spread|default_if_none:'' }}" {% if g.is_locked and p %}data-locked-pick="1"{% endif %}>
+      <div class="pick-meta">
+        {% if g.title %}<span class="title">{{ g.title }}</span>{% endif %}
+        {% if g.is_live %}<span class="badge live">{{ g.status_detail|default:"Live" }}</span>
+        {% elif g.is_final %}<span class="lockflag">{% include "_icon.html" with name="lock" %}Final</span>
+        {% elif g.is_locked %}<span class="lockflag">{% include "_icon.html" with name="lock" %}Locked</span>
+        {% else %}<span>{{ g.kickoff|date:"D M j · g:i A" }}</span><span class="badge">{% include "_icon.html" with name="clock" %}<span data-countdown="{{ g.kickoff|date:'c' }}">…</span></span>{% endif %}
+        {% if g.odds_details %}<span class="line">{{ g.odds_details }}{% if g.over_under %}<span class="ou"> · O/U {{ g.over_under }}</span>{% endif %}</span>{% endif %}
+      </div>
+      <div class="sides">
+        {% for side in side_list %}{% pick_result event g p as res %}
+        <div class="side{% if p.side == side and res %} result-{{ res }}{% endif %}">
+          <input type="radio" id="s{{ g.id }}{{ side }}" name="side_{{ g.id }}" value="{{ side }}" {% if p.side == side %}checked{% endif %} {% if g.is_locked %}disabled{% endif %}>
+          <label for="s{{ g.id }}{{ side }}">
+            {% include "_team.html" with team=g|team_of:side seed=g|rank_for:side %}
+            <span class="num">
+              {% if g.state != 'pre' %}<span class="score">{{ g|score_for:side }}</span>{% elif event.against_spread or not g.is_locked %}<span class="spread">{{ g|spread_for:side }}</span>{% endif %}
+              {% if p.side == side and res == 'win' %}<span class="mark">{% include "_icon.html" with name="check" %}Right</span>{% elif p.side == side and res == 'loss' %}<span class="mark">{% include "_icon.html" with name="x" %}Wrong</span>{% endif %}
+            </span>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+      {% if event.use_confidence %}
+      <div class="conf">
+        <span class="lbl">Points</span>
+        {% if g.is_locked %}
+          <span class="locked-pts">{{ p.confidence|default:"–" }}</span>
+        {% else %}
+          <select class="conf-select" name="conf_{{ g.id }}" aria-label="Points for {{ g }}">
+            <option value="">Pts</option>
+            {% for v in points_range %}{% if v not in locked_points %}<option value="{{ v }}" {% if p.confidence == v %}selected{% endif %}>{{ v }}</option>{% endif %}{% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  {% endwith %}{% endfor %}
+  </div>
+
+  {% if tb_game %}
+  <div class="card" style="margin-top:1rem">
+    <div class="row">
+      <div style="flex:1;min-width:220px"><h3 style="margin:0">Tiebreaker</h3><p class="muted" style="margin:0">Total points in {{ tb_game }}</p></div>
+      {% if tb_game.is_locked %}<b style="font:var(--num)">{{ tb.total_points|default:"–" }}</b>{% if tb_game.total_points is not None %}<span class="muted">actual {{ tb_game.total_points }}</span>{% endif %}
+      {% else %}<label class="sr" for="tb">Tiebreaker total points</label><input id="tb" type="number" inputmode="numeric" name="tiebreaker" min="0" max="300" style="width:110px" value="{% if tb_value is not None %}{{ tb_value }}{% else %}{{ tb.total_points|default_if_none:'' }}{% endif %}" placeholder="e.g. 45">{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if open_count %}
+  <div class="savebar">
+    <span class="note" id="savestate">{{ open_count }} game{{ open_count|pluralize }} still open</span>
+    <button class="btn btn-gold" type="submit">Save picks</button>
+  </div>
+  {% endif %}
+</form>
+<details class="card" style="margin-top:1.25rem"><summary>{% include "_icon.html" with name="chevron" %}How picks work{% if event.description %} &amp; rules{% endif %}</summary>
+  <div style="margin-top:.6rem;max-width:68ch">
+    <p>Each game locks at its own kickoff. Everyone's picks show once a game locks.{% if event.use_confidence and open_count %} Pick a points value that's already taken and the two games swap.{% endif %}</p>
+    {% if event.description %}<div style="white-space:pre-line">{{ event.description }}</div>{% endif %}
+  </div>
+</details>
+{% endblock %}

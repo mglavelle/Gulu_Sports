@@ -1,0 +1,34 @@
+<section class="band">
+  <div class="band-inner">
+    <div class="band-head">
+      <h1>{{ event.name }}</h1>
+      {% if user.is_staff %}<div class="actions"><a href="{% url 'commish_event' event.slug %}">Manage</a></div>{% endif %}
+    </div>
+    <div class="status">
+      <span>{{ event.get_sport_display }} {{ event.season }}</span>
+      {% if slate and tab != 'standings' %}
+        {% if slates|length > 1 %}
+          <label class="sr" for="slate-pick">Choose week</label>
+          <select id="slate-pick" class="slate-pick" data-nav>
+            {% for s in slates %}<option value="{% if tab == 'grid' %}{% url 'slate_grid' event.slug s.pk %}{% else %}{% url 'slate' event.slug s.pk %}{% endif %}" {% if s.pk == slate.pk %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+          </select>
+        {% else %}<span><b>{{ slate.name }}</b></span>{% endif %}
+      {% endif %}
+      {% if next_lock %}<span>Next lock <b>{{ next_lock|date:"D g:i A" }}</b></span>{% endif %}
+      {% if not event.is_active %}<span>Archived</span>{% endif %}
+    </div>
+    <nav class="band-tabs" aria-label="{{ event.name }}">
+      {% if event.kind == 'pickem' %}
+        {% if slate %}
+        <a href="{% url 'slate' event.slug slate.pk %}" {% if tab == 'picks' %}class="active" aria-current="page"{% endif %}>My picks</a>
+        <a href="{% url 'slate_grid' event.slug slate.pk %}" {% if tab == 'grid' %}class="active" aria-current="page"{% endif %}>Everyone</a>
+        {% endif %}
+        <a href="{% url 'standings' event.slug %}" {% if tab == 'standings' %}class="active" aria-current="page"{% endif %}>Standings</a>
+      {% elif event.kind == 'squares' %}
+        <a class="active" aria-current="page" href="{{ event.get_absolute_url }}">The board</a>
+      {% else %}
+        <a class="active" aria-current="page" href="{{ event.get_absolute_url }}">Owners &amp; results</a>
+      {% endif %}
+    </nav>
+  </div>
+</section>
